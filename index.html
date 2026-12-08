@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John DeLuca</title>
+<meta name="description" content="John DeLuca — UMass Lowell Honors marketing student, eBay storefront owner and automotive content creator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --line: #e6e8ec;
+    --soft: #f6f7f9;
+    --accent: #0a3d91;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-name { font-weight: 700; color: var(--ink); }
+  .nav-links a { color: var(--muted); margin-left: 22px; font-size: 15px; font-weight: 500; }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center;
+    padding: 72px 0 64px;
+  }
+  .hero img {
+    width: 220px; height: 220px; object-fit: cover; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--soft);
+  }
+  .hero h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .hero .role { font-size: 19px; color: var(--muted); margin-bottom: 18px; }
+  .hero p.intro { max-width: 560px; margin-bottom: 24px; }
+  .btns a {
+    display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    margin-right: 10px; margin-bottom: 8px;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { text-decoration: none; opacity: 0.9; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { text-decoration: none; background: var(--soft); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--muted); font-weight: 600; margin-bottom: 28px;
+  }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .stat { background: var(--soft); border-radius: 12px; padding: 20px; }
+  .stat .num { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  .stat .lbl { color: var(--muted); font-size: 14px; }
+
+  .job { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 22px 0; }
+  .job + .job { border-top: 1px dashed var(--line); }
+  .job .when { color: var(--muted); font-size: 15px; }
+  .job h3 { font-size: 19px; margin-bottom: 2px; }
+  .job .title { color: var(--muted); margin-bottom: 10px; }
+  .job ul { padding-left: 18px; }
+  .job li { margin-bottom: 4px; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 16px; }
+
+  .edu h3 { font-size: 19px; }
+  .edu .meta { color: var(--muted); margin-bottom: 12px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 15px; }
+
+  footer { border-top: 1px solid var(--line); padding: 48px 0 64px; }
+  footer h2 { font-size: 28px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  footer p { color: var(--muted); margin-bottom: 18px; }
+  .small { color: var(--muted); font-size: 14px; margin-top: 32px; }
+
+  @media (max-width: 720px) {
+    header.hero { grid-template-columns: 1fr; gap: 24px; padding: 44px 0; text-align: left; }
+    .hero img { width: 150px; height: 150px; }
+    .hero h1 { font-size: 34px; }
+    .stats { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 4px; }
+    .cards { grid-template-columns: 1fr; }
+    .nav-links a { margin-left: 14px; font-size: 14px; }
+    .nav-links a.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">John DeLuca</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a class="hide-sm" href="#projects">Projects</a>
+      <a class="hide-sm" href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <header class="hero">
+    <img src="photo.jpg" alt="Photo of John DeLuca">
+    <div>
+      <h1>John DeLuca</h1>
+      <div class="role">Marketing student at UMass Lowell Honors College &middot; eBay storefront owner &middot; Automotive content creator</div>
+      <p class="intro">I like building things people actually buy and watch. I run my own international eBay store, grew automotive social accounts past a million likes, and I'm studying marketing to turn that hands-on experience into a career.</p>
+      <div class="btns">
+        <a class="btn-primary" href="mailto:jdeluca084@gmail.com">Email me</a>
+        <a class="btn-ghost" href="#experience">See my experience</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I'm a sophomore in the Manning School of Business at UMass Lowell, pursuing a B.S.B.A. in Marketing through the Honors College (expected 2029). I've worked since the day I turned 15, and in 2024 I started an eBay storefront that grew to five-figure annual profits. Outside of class I'm a lifelong car enthusiast &mdash; I go to car shows and meets, follow the industry closely, and create automotive content online. I'm a member of the UML Competitive Sales Team and DECA, and I speak English and Spanish.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">850+</div><div class="lbl">items sold on my eBay store</div></div>
+      <div class="stat"><div class="num">1M+</div><div class="lbl">likes across my automotive social accounts</div></div>
+      <div class="stat"><div class="num">5+ yrs</div><div class="lbl">of part-time work experience</div></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="when">Jan 2024 &ndash; Present<br>Westford, MA</div>
+      <div>
+        <h3>eBay</h3>
+        <div class="title">Storefront Owner</div>
+        <ul>
+          <li>Operate an online storefront selling wholesale items to buyers internationally</li>
+          <li>Handle product sourcing, pricing, shipping and customer service end to end</li>
+          <li>Apply marketing, negotiation and business management skills every day</li>
+          <li>Grew the store to five-figure annual profits with 850+ items sold</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Apr 2025 &ndash; Present<br>Westford, MA</div>
+      <div>
+        <h3>Kimball Farms</h3>
+        <div class="title">Bumper Boat Associate</div>
+        <ul>
+          <li>Manage large volumes of customers during peak hours</li>
+          <li>Perform daily maintenance and repairs on 25+ small boat motors</li>
+          <li>Coordinate with the team to keep operations safe and efficient</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Jul 2021 &ndash; Present<br>Westford, MA</div>
+      <div>
+        <h3>Market Basket</h3>
+        <div class="title">Produce Associate</div>
+        <ul>
+          <li>My first job, started the day I turned 15</li>
+          <li>Help customers with product selection and service</li>
+          <li>Operate heavy equipment and support produce inventory and stocking</li>
+          <li>Built multitasking, teamwork and Spanish-speaking skills in a fast-paced store</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects &amp; Ventures</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>eBay Storefront</h3>
+        <p>Started from scratch in 2024. Sourcing wholesale inventory, pricing it to move, and shipping worldwide taught me real-world marketing faster than any textbook &mdash; and turned into a five-figure annual business.</p>
+      </div>
+      <div class="card">
+        <h3>Automotive Social Media</h3>
+        <p>Grew car-focused accounts to over 1 million likes collectively by creating engaging content, jumping on trends early, and building an active, loyal audience.</p>
+      </div>
+      <div class="card">
+        <h3>UML Competitive Sales Team</h3>
+        <p>Practicing consultative selling, role-plays and pitch skills alongside other students who want to go into sales and marketing.</p>
+      </div>
+      <div class="card">
+        <h3>DECA Business Club</h3>
+        <p>Competing in and learning from business and marketing case challenges.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="edu">
+    <h2>Education</h2>
+    <h3>University of Massachusetts Lowell &mdash; Honors College</h3>
+    <div class="meta">B.S. in Business Administration, Marketing &middot; Expected 2029 &middot; Lowell, MA</div>
+    <p><strong>Relevant coursework:</strong> Principles of Marketing, Intro to Entrepreneurship, Macro &amp; Microeconomics, Calculus, Statistics, College Writing</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills &amp; Interests</h2>
+    <div class="tags">
+      <span class="tag">E-commerce</span>
+      <span class="tag">Marketing</span>
+      <span class="tag">Social media content</span>
+      <span class="tag">Sales &amp; negotiation</span>
+      <span class="tag">Pricing &amp; sourcing</span>
+      <span class="tag">Customer service</span>
+      <span class="tag">Teamwork &amp; leadership</span>
+      <span class="tag">English (fluent)</span>
+      <span class="tag">Spanish (conversational)</span>
+      <span class="tag">Cars &amp; car culture</span>
+      <span class="tag">Small engine repair</span>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>Let's connect</h2>
+    <p>I'm looking for an internship for Summer 2027. Reach out anytime.</p>
+    <div class="btns">
+      <a class="btn-primary" href="mailto:jdeluca084@gmail.com">jdeluca084@gmail.com</a>
+    </div>
+    <div class="small">&copy; 2026 John DeLuca</div>
+  </footer>
+
+</div>
+</body>
+</html>
